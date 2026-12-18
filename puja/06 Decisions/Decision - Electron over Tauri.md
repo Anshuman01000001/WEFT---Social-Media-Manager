@@ -14,6 +14,8 @@ The app has to run on the client's own machine, keep working when the window
 is closed, and ship as an installable build in days, with a team that writes
 one language.
 
+The app is now a client of a cloud worker - see [[Decision - Cloud owns the schedule]] - but the shell choice is unchanged by that.
+
 ## Decision
 **Electron + React + Vite**, packaged with electron-builder. DMG for macOS,
 NSIS for Windows.

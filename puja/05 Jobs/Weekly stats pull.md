@@ -9,7 +9,7 @@ aliases:
 ---
 # Weekly stats pull
 
-Back to [[00 Home]] · Deferred. Not built for the demo.
+Back to [[00 Home]] · Deferred. Not built for the demo. It would run on the [[Cloud worker]], on a second cron trigger.
 
 > **Deferred past the demo.** The API route needs a Business account plus Meta app review, and that does not clear before the 20th. See [[Scope for Dec 20]].
 
@@ -24,7 +24,7 @@ Back to [[00 Home]] · Deferred. Not built for the demo.
 No calculations or comparisons. The [[Desktop app]] does those the next time it opens. See [[Decision - Server collects, app calculates]].
 
 ## Limits
-There is no free-plan limit any more - the limit is now self-imposed: keep the pull to a sane number of requests. With many posts, fetch account-level insights plus the top N posts, or spread the pull across a few runs.
+Cloudflare gives **50 subrequests per Worker invocation**, and Workers Free gives **10 ms CPU**. Both are tight for a large pull. With many posts, fetch account-level insights plus the top N posts, or spread the pull across several invocations.
 
 ## The fallback, if it is wanted later
 Do not wait on the APIs. Tag workflows by channel, let him paste post URLs,

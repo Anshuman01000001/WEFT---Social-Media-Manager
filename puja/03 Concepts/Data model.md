@@ -9,7 +9,7 @@ aliases:
 ---
 # Data model
 
-Back to [[00 Home]] · Lives in the local SQLite file, opened by the [[Main process]]
+Back to [[00 Home]] · Lives in the [[Cloud database]] (D1). The app keeps only a disposable cache of it - see [[Sync between app and cloud]].
 
 All timestamps are **UTC epoch milliseconds**. The UI renders them in local time. See [[Time zones]].
 
@@ -40,10 +40,13 @@ Unique on `(workflow_id, scheduled_start_at)`. **This constraint is what makes a
 
 Doubles as the email outbox and as the in-app notification centre. See [[Notification pipeline]].
 
+- `channel` is `email`, `os` or `in_app`.
+- `status` is `pending`, `sent`, `delivered` or `failed`. The worker sends the `email` rows; the app delivers the `os` rows and marks them `delivered`.
+
 ### settings
 `key, value`
 
-Recipient address, reward threshold, demo time scale, launch-at-login flag.
+Recipient address, reward threshold, demo time scale, launch-at-login flag, and the API key hint.
 
 ## Not stored on purpose
 - The workflow's total estimated time - it is computed from the steps.

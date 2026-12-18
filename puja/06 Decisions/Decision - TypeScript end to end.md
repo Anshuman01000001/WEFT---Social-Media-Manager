@@ -13,6 +13,10 @@ Back to [[00 Home]] · Affects [[Rules engine]], [[Main process]], [[Desktop app
 One team, three days, and rules that must not drift between the background
 process and the UI.
 
+Since 18 December the same rule holds across a bigger seam: the engine is
+one shared package, imported by both the [[Cloud worker]] and the
+[[Desktop app]]. See [[Decision - Cloud owns the schedule]].
+
 ## Decision
 **TypeScript, end to end. No Python, no Rust, no second runtime.**
 

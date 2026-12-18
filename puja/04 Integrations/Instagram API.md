@@ -26,7 +26,7 @@ Back to [[00 Home]] · Used by [[Weekly stats pull]]
 
 ## Setup
 1. Create a Meta developer app with the Instagram product and Business Login.
-2. Redirect URL: a temporary local callback server in the app, because there is no always-on URL to redirect back to. See [[Secrets and tokens]].
+2. Redirect URL: the [[Cloud worker]]'s `/connect/instagram/callback`. The worker has a fixed URL to redirect back to, which is why the OAuth flow lives there and not in the app. See [[Secrets and tokens]].
 3. Add the client's Instagram account to the app's roles while it's in development. Wider use needs Meta's app review.
 
 Secrets are handled as in [[Secrets and tokens]].

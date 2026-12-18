@@ -6,9 +6,8 @@ tags:
 ---
 # Every-minute scheduler
 
-**Renamed on 17 December 2026.** The job moved out of a cron trigger and into
-the main process, and the cadence changed from 60 seconds to 30. It is now
-[[Scheduler tick]].
+**Superseded on 17 December 2026**, and moved to the cloud on 18 December 2026. The job now runs on a Cloudflare Cron Trigger, every minute, inside the [[Cloud worker]].
 
-The idea survived intact: state is derived from stored timestamps, so sleep,
-wake, restart and crash all recover cleanly. See [[Status from timestamps]].
+See [[Scheduler tick]] for what it actually does.
+
+The idea survived both moves intact: state is derived from stored timestamps, so sleep, wake, restart, a worker cold start and a crash all recover cleanly. See [[Status from timestamps]].

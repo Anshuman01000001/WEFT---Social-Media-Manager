@@ -25,8 +25,10 @@ The client runs a clothing/style brand. He has to produce a large volume of crea
 
 ## Technical constraints
 It must run on the client's own machine, keep working when the window is
-closed, and ship as one installable app. See [[Decision - Local first, no cloud]]
-and [[Decision - Electron over Tauri]].
+closed, and ship as one installable app. It also has to keep the loop
+running when the machine is **off**, which means a small cloud worker.
+See [[Decision - Cloud owns the schedule]] and
+[[Decision - Electron over Tauri]].
 
 ## Out of scope (for now)
 - Workflows that interact with each other

@@ -11,7 +11,13 @@ aliases:
 
 Back to [[Architecture overview]]
 
-Pure TypeScript. No Electron imports, no SQL, no `Date.now()` - it takes an **injected clock** and nothing else.
+Pure TypeScript, in **one shared package** that the [[Cloud worker]] and the [[Desktop app]] both import. No Electron imports, no SQL, no `Date.now()` - it takes an **injected clock** and nothing else.
+
+## Who writes, who only reads
+- The **worker is the only writer.** It opens runs, writes `due_at`, activates steps, marks overdue and computes the early reward.
+- The **app only reads.** It imports the engine to render a countdown and to sort the Now screen, using the state the worker already decided. It never writes a deadline.
+
+That split is the whole reason the engine can be shared: the same pure functions, but only one caller has the right to change anything.
 
 ## Why it is separate
 - **Tests.** The engine is pure, so every time-dependent behaviour is testable with a fake clock and no UI. See [[Packaging and platforms]] for the test list.
@@ -38,12 +44,15 @@ Pure TypeScript. No Electron imports, no SQL, no `Date.now()` - it takes an **in
 
 **Early reward.** A step completed at least 15 percent of its own estimate before its own deadline counts as early. Recorded as banked minutes.
 
-**Missed cycles.** If the machine was off, or the previous run is still open when the next cycle fires, the cycle is recorded as **missed** with a notification, and the cadence continues unchanged. A fixed cadence with a visible miss beats silent drift.
+**Missed cycles.** If the previous run is still open when the next cycle fires, the cycle is recorded as **missed** with a notification, and the cadence continues unchanged. A fixed cadence with a visible miss beats silent drift.
+
+> The machine being off is no longer a cause of a missed cycle. That case disappeared when the schedule moved to the cloud. Only "the previous run is still open" remains.
 
 ## The injected clock
-One interface, three implementations:
-- real clock - production
+One interface, four implementations:
+- real clock - production, in the worker
 - fake clock - vitest
 - scaled clock - demo mode, one minute equals one hour
+- the same scale factor is published in `settings`, so the app renders countdowns on the same clock the worker is using
 
-Related: [[Status from timestamps]], [[Scheduler tick]], [[Data model]]
+Related: [[Status from timestamps]], [[Scheduler tick]], [[Data model]], [[Cloud worker]]

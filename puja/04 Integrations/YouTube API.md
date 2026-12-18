@@ -19,7 +19,7 @@ Back to [[00 Home]] · Used by [[Weekly stats pull]]
 - Scopes: `youtube.readonly`, `yt-analytics.readonly`
 
 ## Setup
-1. Create a Google Cloud project, turn on both APIs and create an OAuth client (type: web app). Redirect URL: a temporary local callback server in the app, because there is no always-on URL to redirect back to. See [[Secrets and tokens]].
+1. Create a Google Cloud project, turn on both APIs and create an OAuth client (type: web app). Redirect URL: the [[Cloud worker]]'s `/connect/youtube/callback`. The worker has a fixed URL to redirect back to, which is why the OAuth flow lives there and not in the app. See [[Secrets and tokens]].
 2. Ask for offline access so you get a **refresh token**.
 3. Store tokens as described in [[Secrets and tokens]].
 

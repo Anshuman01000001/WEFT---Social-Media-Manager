@@ -1,6 +1,6 @@
 ---
 type: decision
-status: accepted
+status: superseded
 date: 2026-12-17
 tags:
   - decision
@@ -8,6 +8,8 @@ tags:
 # Decision - Local first, no cloud
 
 Back to [[00 Home]] · Affects [[Main process]], [[Data model]], [[Secrets and tokens]]
+
+> **Superseded on 18 December 2026.** The premise was that a local app should not need a server. But requirement #1 - workflows start automatically on their schedule - cannot be honoured while the machine is asleep, and the client is one person with one laptop. The schedule, the database and the email sender now live in a Cloudflare Worker. See [[Decision - Cloud owns the schedule]].
 
 ## Context
 The product is a local application that runs on the client's machine. The
@@ -33,3 +35,6 @@ main process, one SMTP client. There is no cloud component.
 - **Cloudflare Workers + D1 + cron:** always on, and cheap. Rejected - it added a network dependency to every feature, including the ones that must work offline, and it broke the local-application requirement. See [[Decision - Cloudflare over Supabase]].
 - **A small VPS:** more control, but it costs money and needs looking after.
 - **Supabase:** familiar, but free projects can pause, which is risky for something that has to fire on time.
+
+## What actually happened
+This decision stood for one day and was reversed on 18 December 2026. The reasoning above is kept because it explains why the trade-off was made and then unmade: the "runs on the client's machine" requirement was read as *no server*, when it should have been read as *no third-party service the client has to run*. The app is still on the client's machine; the loop just also runs when the machine is off.
