@@ -12,39 +12,51 @@ aliases:
 Back to [[00 Home]]
 
 ## The idea in one sentence
-A small always-on **cloud part** owns the schedule, sends emails and collects social stats. The **desktop app** is the interface: it shows the countdowns, takes input and calculates the reports.
+An always-on **local desktop app** owns the schedule, the database and the email sender. The renderer is only a view: it shows countdowns and takes input, and never computes a deadline.
 
 ## Diagram
 ```mermaid
 flowchart LR
-  subgraph PC[Client's computer]
-    APP[Desktop app<br/>Tauri + React]
-    LOCAL[(Local SQLite<br/>offline copy)]
-    APP --- LOCAL
+  subgraph APP[Electron app on the client's computer]
+    ENG[Rules engine<br/>pure TypeScript, injected clock]
+    MAIN[Main process<br/>tick loop, SQLite, SMTP, tray, IPC]
+    REND[Renderer<br/>React + Vite, read model]
+    DB[(SQLite file<br/>better-sqlite3, in user-data dir)]
+    MAIN --> ENG
+    MAIN --> DB
+    MAIN <-- IPC --> REND
   end
-  subgraph CF[Cloudflare - free plan]
-    W[Cloud worker<br/>API + cron jobs]
-    DB[(Cloud database<br/>D1)]
-    W --- DB
-  end
-  APP <-- HTTPS + API key --> W
-  W -- every minute --> MAIL[Email service<br/>Resend]
+  MAIN -- every 30s --> MAIL[Email service<br/>nodemailer over Gmail SMTP]
   MAIL --> INBOX[Client's inbox]
-  W -- every 7 days --> YT[YouTube API]
-  W -- every 7 days --> IG[Instagram API]
+  MAIN --> OS[OS notifications<br/>Electron Notification API]
 ```
 
 ## The stack
-| Part     | Choice                                                        | Note                                                       |
-| -------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
-| Desktop  | React, TypeScript, Tailwind, Motion (extra), Recharts (extra) | [[Desktop app]] · [[Decision - Tauri over Electron]]       |
-| Server   | Cloudflare Worker with 2 cron triggers                        | [[Cloud worker]] · [[Decision - Cloudflare over Supabase]] |
-| Database | Cloudflare D1 (SQLite)                                        | [[Cloud database]]                                         |
-| Email    | SMTP                                                          | [[Email service]]                                          |
-| Social   | YouTube Data/Analytics, Instagram API with Instagram Login    | [[YouTube API]] · [[Instagram API]]                        |
+| Part     | Choice                                                          | Note                                                    |
+| -------- | --------------------------------------------------------------- | ------------------------------------------------------- |
+| Shell    | Electron (latest stable)                                       | [[Decision - Electron over Tauri]]                     |
+| UI       | React + TypeScript + Vite                                       | [[Desktop app]]                                         |
+| State    | zustand - renderer holds a read model only                      | [[Desktop app]]                                         |
+| Storage  | SQLite through better-sqlite3, one local file                   | [[Data model]]                                          |
+| Sched.   | Our own tick loop, 30s, in the main process                      | [[Scheduler tick]]                                      |
+| Email    | nodemailer over Gmail SMTP (STARTTLS, App Password)             | [[Gmail SMTP]]                                          |
+| Secrets  | Electron safeStorage, backed by the OS keychain                  | [[Secrets and tokens]]                                  |
+| Notify   | Electron Notification API                                        | [[Notification pipeline]]                               |
+| Tests    | vitest with a fake clock                                         | [[Rules engine]]                                        |
+| Package  | electron-builder - DMG for macOS, NSIS for Windows               | [[Packaging and platforms]]                             |
 
-## What changed from the first plan
-- The desktop app **no longer has to run 24/7**. The cloud now handles emails and schedules, so the app can be closed without losing anything. The tray icon is optional and only adds desktop pop-ups.
-- The **source of truth moves to the cloud**. The app keeps a local copy for offline use. See [[Sync between app and cloud]].
-- Countdowns "keep running" with the computer off because they're **calculated from the start time stored in the cloud**, not from a ticking timer. See [[Status from timestamps]].
-- OAuth logins for social media are finished **on the Worker**, so tokens never sit on the laptop. See [[Secrets and tokens]].
+## The three tiers, and the one direction of dependency
+Nothing may import upward.
+
+- **Rules engine** - pure TypeScript. Loop cadence, step activation, overdue transitions, completion gating, early-reward maths, every "what is due" query. Depends on nothing but an injected clock. No Electron, no SQL.
+- **Main process** - SQLite access, the tick, the notification outbox, SMTP, tray icon, launch at login, native notifications, global hotkeys, the IPC bridge. Depends on the engine.
+- **Renderer** - every screen, the read model, animations. Depends on IPC only. Never touches SQLite or SMTP.
+
+## Why this shape
+The engine takes an **injected clock**. That buys two things: real unit tests against a fake clock, and a **demo mode in which one minute equals one hour**, so the client can watch a loop fire and a step go overdue inside a meeting. On a three-day timeline this is the single highest-value piece to build. See [[Rules engine]].
+
+## What changed from the cloud plan
+- The app **does** have to stay running. The tray icon and launch-at-login are load-bearing, not decoration.
+- The **source of truth is the local SQLite file**. There is no cloud copy and no sync.
+- OAuth for social media is **deferred**, so there are no social tokens to keep off the laptop yet. See [[Secrets and tokens]].
+- Email is sent by the app itself, from a Gmail account, with an App Password. See [[Gmail SMTP]].

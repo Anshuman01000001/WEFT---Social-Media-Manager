@@ -1,37 +1,39 @@
 ---
 type: concept
-status: draft
+status: active
 tags:
   - concept
 aliases:
-  - OAuth
   - API keys
   - Security
+  - Keychain
 ---
 # Secrets and tokens
 
 Back to [[00 Home]]
 
+There is no server, so there is no shared API key and no OAuth secret
+to worry about yet. Two secrets matter.
+
 ## Where each secret lives
-| Secret                       | Stored in                                                        | Never in            |
-| ---------------------------- | ---------------------------------------------------------------- | ------------------- |
-| App ↔ Worker API key         | Worker secret + the OS keychain on the laptop                    | Source code, git    |
-| Google OAuth client secret   | Worker secret                                                    | The [[Desktop app]] |
-| Meta (Instagram) app secret  | Worker secret                                                    | The [[Desktop app]] |
-| Social access/refresh tokens | [[Cloud database]], encrypted with a key held as a Worker secret | The laptop          |
+| Secret                        | Stored in                                   | Never in         |
+| ----------------------------- | ------------------------------------------- | ---------------- |
+| Gmail App Password (SMTP)     | Electron safeStorage, backed by the OS keychain | Source code, git |
+| Recipient email address       | The `settings` table, in plain text         | -                |
 
-Worker secrets are set with `wrangler secret put NAME`.
+safeStorage is the OS keychain (Keychain on macOS, Credential Manager on
+Windows). It is an Electron built-in, so it costs no extra native dependency.
 
-## The OAuth connect flow
-1. In the [[Desktop app]] he clicks "Connect YouTube", which opens the browser at `https://<worker>/connect/youtube`.
-2. He signs in with Google, which redirects to `https://<worker>/connect/youtube/callback`.
-3. The [[Cloud worker]] swaps the code for tokens and saves them.
-4. The app shows "Connected" the next time it calls `GET /state`.
+The reward threshold, the demo time scale and the launch-at-login flag are
+**not secrets** - they are ordinary rows in `settings`. See [[Data model]].
 
-The Worker is always online with a fixed URL, so it's a natural place for OAuth redirects. A desktop-only app would need a temporary local server instead.
+## Deferred: social media OAuth
+There is no YouTube or Instagram OAuth flow yet - the analytics work is
+out of scope for the demo. See [[Weekly stats pull]].
 
-## Token lifetimes to watch
-- [[YouTube API]]: refresh tokens can expire early while the Google app is in **Testing** mode.
-- [[Instagram API]]: tokens last 60 days and must be refreshed. The [[Weekly stats pull]] does this.
-- 
-Note: if runs out, alert user and ask to redo.
+When it does come, the constraint is the same: tokens go in safeStorage, never
+in source and never in git. A desktop-only app needs a temporary local server
+for the OAuth redirect, because there is no always-on URL to redirect back to.
+See [[YouTube API]] and [[Instagram API]].
+
+Related: [[Gmail SMTP]], [[Data model]]

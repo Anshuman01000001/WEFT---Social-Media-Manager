@@ -1,6 +1,6 @@
 ---
 type: integration
-status: phase-2
+status: deferred
 tags:
   - integration
 aliases:
@@ -10,6 +10,8 @@ aliases:
 # Instagram API
 
 Back to [[00 Home]] · Used by [[Weekly stats pull]]
+
+> **Deferred past the demo.** See [[Weekly stats pull]] for the fallback that does not need any API.
 
 ## What to use
 - **Instagram API with Instagram Login** (Business Login for Instagram). No Facebook Page needed.
@@ -24,7 +26,7 @@ Back to [[00 Home]] · Used by [[Weekly stats pull]]
 
 ## Setup
 1. Create a Meta developer app with the Instagram product and Business Login.
-2. Redirect URL: the [[Cloud worker]]'s `/connect/instagram/callback`.
+2. Redirect URL: a temporary local callback server in the app, because there is no always-on URL to redirect back to. See [[Secrets and tokens]].
 3. Add the client's Instagram account to the app's roles while it's in development. Wider use needs Meta's app review.
 
 Secrets are handled as in [[Secrets and tokens]].

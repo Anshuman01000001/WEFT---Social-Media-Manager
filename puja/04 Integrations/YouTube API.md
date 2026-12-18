@@ -1,6 +1,6 @@
 ---
 type: integration
-status: phase-2
+status: deferred
 tags:
   - integration
 aliases:
@@ -11,13 +11,15 @@ aliases:
 
 Back to [[00 Home]] · Used by [[Weekly stats pull]]
 
+> **Deferred past the demo.** See [[Weekly stats pull]] for the fallback that does not need any API.
+
 ## What to use
 - **YouTube Data API v3**: channel and video lists, public counts (views, likes, comments)
 - **YouTube Analytics API**: watch time, subscribers gained, views per day
 - Scopes: `youtube.readonly`, `yt-analytics.readonly`
 
 ## Setup
-1. Create a Google Cloud project, turn on both APIs and create an OAuth client (type: web app). Redirect URL: the [[Cloud worker]]'s `/connect/youtube/callback`.
+1. Create a Google Cloud project, turn on both APIs and create an OAuth client (type: web app). Redirect URL: a temporary local callback server in the app, because there is no always-on URL to redirect back to. See [[Secrets and tokens]].
 2. Ask for offline access so you get a **refresh token**.
 3. Store tokens as described in [[Secrets and tokens]].
 

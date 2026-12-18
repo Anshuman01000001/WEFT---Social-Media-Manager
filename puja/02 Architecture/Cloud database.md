@@ -1,23 +1,17 @@
 ---
 type: component
-status: planned
+status: superseded
 tags:
   - component
-aliases:
-  - D1
-  - Database
 ---
 # Cloud database
 
-Back to [[Architecture overview]]
+**Superseded on 17 December 2026.** There is no hosted database any more. The
+data lives in one local SQLite file, in the app's user-data directory.
 
-**Cloudflare D1**: SQLite hosted next to the [[Cloud worker]].
+- The tables, as they now exist: [[Data model]]
+- The code that opens the file: [[Main process]]
+- Why the cloud was dropped: [[Decision - Local first, no cloud]]
 
-- It uses the same SQL dialect as the local SQLite in the [[Desktop app]], so table definitions can be shared.
-- The free plan allows up to 500 MB per database. This project will use kilobytes, plus a little more for stats.
-- Daily read and write limits apply on the free plan. Keep the [[Every-minute scheduler]] queries narrow: only fetch rows that are due.
-- 7 days of point-in-time recovery ("Time Travel") on the free plan
-
-Tables are described in [[Data model]].
-
--> Make sure to tell him about this limitation.
+This note is kept as a pointer. The D1 free-tier limits - read and write caps,
+Time Travel, the 500 MB ceiling - no longer apply, because there is no D1.
