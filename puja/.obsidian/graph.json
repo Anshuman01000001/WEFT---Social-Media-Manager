@@ -1,0 +1,16 @@
+{
+  "search": "-path:_templates",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    { "query": "tag:#moc", "color": { "a": 1, "rgb": 15105570 } },
+    { "query": "tag:#project", "color": { "a": 1, "rgb": 10181046 } },
+    { "query": "tag:#component", "color": { "a": 1, "rgb": 3447003 } },
+    { "query": "tag:#job", "color": { "a": 1, "rgb": 1752220 } },
+    { "query": "tag:#integration", "color": { "a": 1, "rgb": 15277667 } },
+    { "query": "tag:#concept", "color": { "a": 1, "rgb": 15844367 } },
+    { "query": "tag:#decision", "color": { "a": 1, "rgb": 9807270 } }
+  ]
+}
