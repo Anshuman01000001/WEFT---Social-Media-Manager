@@ -10,6 +10,7 @@ aliases:
 
 Back to [[00 Home]] · Source: [[Project brief]]
 
+<<<<<<< HEAD
 ## For the client
 1. **Does an overdue step block the next ones?** The brief says steps move forward automatically, *and* that a later step can only be finished after the previous one. Can he tick step 3 while step 2 is overdue-but-not-done? This affects [[Status from timestamps]].
 Answer: yes, they do
@@ -24,5 +25,12 @@ Answer: yes, they do
 6. **Windows or Mac?** See [[Desktop app]].
 -> Windows and Mac
 
+## Closed by the 17 December decision
+- **"30% early" compared with what?** **Per step**: finishing at least 15% of that step's own estimate before its own deadline. Banked as minutes. See [[Rules engine]].
+- **What is the email address / domain?** Superseded - it is a Gmail account, not a domain, so no DNS verification and no deliverability setup. See [[Gmail SMTP]].
+
+## Closed by the 18 December decision
+- **Does the loop run when the laptop is closed?** Yes - the schedule moved to the cloud. See [[Decision - Cloud owns the schedule]].
+
 ## For us
-- How do we decide which workflows count as "social media" ones for the report? Possible answer: a `category` field on each workflow. See [[Data model#Workflows]].
+- How do we decide which workflows count as "social media" ones for the report? Possible answer: a `category` field on each workflow. That field would have its own space in settings to add, delete, edit, See [[Data model]].

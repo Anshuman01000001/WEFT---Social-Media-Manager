@@ -11,13 +11,14 @@ aliases:
 
 Back to [[Architecture overview]]
 
-**Cloudflare D1**: SQLite hosted next to the [[Cloud worker]].
+**Cloudflare D1**: SQLite hosted next to the [[Cloud worker]]. It is the **source of truth** for the whole app.
 
-- It uses the same SQL dialect as the local SQLite in the [[Desktop app]], so table definitions can be shared.
-- The free plan allows up to 500 MB per database. This project will use kilobytes, plus a little more for stats.
-- Daily read and write limits apply on the free plan. Keep the [[Every-minute scheduler]] queries narrow: only fetch rows that are due.
-- 7 days of point-in-time recovery ("Time Travel") on the free plan
+- It uses the same SQL dialect as SQLite everywhere else, so the schema is one shape, not two.
+- The free plan allows **500 MB per database** and 10 databases per account. This project will use kilobytes.
+- **7 days** of point-in-time recovery ("Time Travel") on the free plan.
+- Free-plan daily read and write caps apply. One user will not come close to them.
+- Keep the [[Scheduler tick]] queries narrow: only fetch rows that are due.
 
 Tables are described in [[Data model]].
 
--> Make sure to tell him about this limitation.
+The app's local SQLite file is only a **disposable cache** of this, not a second copy of the truth - see [[Sync between app and cloud]].

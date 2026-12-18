@@ -1,6 +1,6 @@
 ---
 type: concept
-status: draft
+status: active
 tags:
   - concept
 aliases:
@@ -9,33 +9,46 @@ aliases:
 ---
 # Data model
 
-Back to [[00 Home]] · Lives in [[Cloud database]] (and copied to the [[Desktop app]])
+Back to [[00 Home]] · Lives in the [[Cloud database]] (D1). The app keeps only a disposable cache of it - see [[Sync between app and cloud]].
 
-All times are stored in **UTC epoch milliseconds**. See [[Time zones]].
+All timestamps are **UTC epoch milliseconds**. The UI renders them in local time. See [[Time zones]].
 
 ## Tables
 
-### Workflows
-`workflows`: id, name, category (e.g. `social`, `admin`), interval_value, interval_unit (`hours` | `days`), anchor_local_time, timezone, next_start_at, active, updated_at
+### workflows
+`id, name, color, icon, loop_interval_minutes, next_start_at, is_active, created_at, updated_at`
 
-### Steps
-`steps`: id, workflow_id, position, name, est_minutes, updated_at
+Days and hours collapse into minutes. The total estimated time is computed from the steps and is **never stored**.
 
-### Runs
-`runs`: id, workflow_id, started_at, ended_at, status (`active` | `finished` | `abandoned`)
-A run is one pass through a workflow's steps.
+### steps
+`id, workflow_id, position, title, estimate_minutes`
 
-### Step completions
-`step_completions`: run_id, step_id, completed_at
+Unique on `(workflow_id, position)`.
 
-### Notifications sent
-`notifications_sent`: run_id, step_id (null for "run started"), kind, sent_at. **Unique on (run_id, step_id, kind)**, which is how the [[Every-minute scheduler]] avoids duplicate emails.
+### runs
+`id, workflow_id, scheduled_start_at, started_at, ended_at, status`
 
-### Social accounts
-`social_accounts`: platform, account_id, access_token (encrypted), refresh_token (encrypted), expires_at. See [[Secrets and tokens]].
+Unique on `(workflow_id, scheduled_start_at)`. **This constraint is what makes automatic starting idempotent**: a repeated tick cannot create a second run.
 
-### Stats snapshots
-`stats_snapshots`: id, platform, pulled_at, period_start, period_end, payload (JSON). The raw numbers that the [[Desktop app]] turns into a report. See [[Decision - Server collects, app calculates]].
+### step_runs
+`id, run_id, step_id, position, due_at, activated_at, completed_at, status, early_minutes`
+
+`due_at` is written once, at run start, and **never moves**. See [[Status from timestamps]].
+
+### notification_log
+`id, dedupe_key (unique), type, channel, run_id, step_run_id, status, attempts, sent_at, error`
+
+Doubles as the email outbox and as the in-app notification centre. See [[Notification pipeline]].
+
+- `channel` is `email`, `os` or `in_app`.
+- `status` is `pending`, `sent`, `delivered` or `failed`. The worker sends the `email` rows; the app delivers the `os` rows and marks them `delivered`.
+
+### settings
+`key, value`
+
+Recipient address, reward threshold, demo time scale, launch-at-login flag, and the API key hint.
 
 ## Not stored on purpose
-Step deadlines and overdue flags are **calculated, not stored**. See [[Status from timestamps]].
+- The workflow's total estimated time - it is computed from the steps.
+- Any deadline other than `step_runs.due_at`. Once written, it is fixed. See [[Rules engine]].
+- Social media accounts and stats snapshots. Those are deferred past the demo. See [[Weekly stats pull]].
