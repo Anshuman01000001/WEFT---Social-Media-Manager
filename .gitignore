@@ -1,0 +1,6 @@
+# A second, incomplete vault config created by opening the repo root.
+# The real vault config is puja/.obsidian/.
+/.obsidian/
+
+# Session state churns on every open. Uncomment if merges get noisy.
+# puja/.obsidian/workspace.json
