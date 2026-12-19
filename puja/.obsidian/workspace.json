@@ -27,16 +27,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "03 Concepts/Data model.md",
+                "file": "01 Project/Risks.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Data model"
+              "title": "Risks"
+            }
+          },
+          {
+            "id": "f61f7806d9f29c31",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "01 Project/Scope for Dec 20.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Scope for Dec 20"
             }
           }
         ],
-        "currentTab": 1
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -203,31 +217,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "d8389f375c2fa88f",
+  "active": "f61f7806d9f29c31",
   "lastOpenFiles": [
+    "03 Concepts/Data model.md.tmp.2.aff374579afb",
+    "05 Jobs/Scheduler tick.md.tmp.2.e2c0ce8ce5fe",
+    "05 Jobs/Scheduler tick.md.tmp.2.ad0a09fd0a5e",
+    "05 Jobs/Scheduler tick.md.tmp.2.9d276d933361",
+    "02 Architecture/Packaging and platforms.md.tmp.2.7e5c8a87c28d",
+    "02 Architecture/Desktop app.md.tmp.2.84de5ccd5d31",
+    "01 Project/Project brief.md.tmp.2.a53f76c00c8f",
+    "01 Project/Project brief.md.tmp.2.140a52b9808b",
+    "01 Project/Project brief.md.tmp.2.b8bd3c833dde",
+    "03 Concepts/Status from timestamps.md.tmp.2.f5050db5b938",
+    "03 Concepts/Status from timestamps.md.tmp.2.e0e5d1e4acab",
+    "01 Project/Risks.md",
+    "01 Project/Scope for Dec 20.md",
+    "01 Project/Project brief.md",
+    "01 Project/Open questions.md",
+    "03 Concepts/Data model.md",
+    "06 Decisions/Decision - TypeScript end to end.md",
+    "06 Decisions/Decision - Local first, no cloud.md",
+    "06 Decisions/Decision - Electron over Tauri.md",
+    "06 Decisions/Decision - Cloud owns the schedule.md",
+    "05 Jobs/Scheduler tick.md",
+    "04 Integrations/Gmail SMTP.md",
+    "02 Architecture/Rules engine.md",
+    "02 Architecture/Packaging and platforms.md",
+    "02 Architecture/Notification pipeline.md",
+    "02 Architecture/Main process.md",
     "02 Architecture/Email service.md",
     "02 Architecture/Desktop app.md",
     "02 Architecture/Cloud worker.md",
     "02 Architecture/Cloud database.md",
     "02 Architecture/Architecture overview.md",
-    "01 Project/Scope for Dec 20.md",
-    "01 Project/Project brief.md",
     "03 Concepts/Time zones.md",
-    "01 Project/Open questions.md",
-    "03 Concepts/Data model.md",
     "03 Concepts/Secrets and tokens.md",
     "03 Concepts/Status from timestamps.md",
     "03 Concepts/Sync between app and cloud.md",
-    "05 Jobs/Every-minute scheduler.md",
-    "05 Jobs/Weekly stats pull.md",
-    "06 Decisions/Decision - Cloudflare over Supabase.md",
-    "06 Decisions/Decision - Server collects, app calculates.md",
-    "How this vault works.md",
-    "00 Home.md",
-    "06 Decisions/Decision - Tauri over Electron.md",
-    "04 Integrations/YouTube API.md",
-    "04 Integrations/Instagram API.md",
-    "_templates/Template - Note.md",
-    "_templates/Template - Decision.md"
+    "05 Jobs/Every-minute scheduler.md"
   ]
 }

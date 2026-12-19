@@ -44,7 +44,7 @@ Deploying the worker and migrating the database is part of "shipping", not a pos
 - Windows: SmartScreen, then More info, then Run anyway.
 
 ## Testing
-- **Engine unit tests** against a fake clock: cadence, auto-advance, overdue marking, completion gating, the 15 percent threshold, catch-up after a long gap, missed cycles.
+- **Engine unit tests** against a fake clock: cadence, auto-advance, overdue marking, the 30 percent threshold, catch-up after a long gap, a run ending on its own at its last deadline. **Gui's comments:** completion gating and missed cycles removed; threshold was 15 percent.
 - **Scheduler integration test**: run the tick against an in-memory database and assert that repeated ticks create no duplicate runs and no duplicate notifications.
 - **One manual smoke path**: a real email end to end, on day one, before the UI exists. See [[Risks]].
 

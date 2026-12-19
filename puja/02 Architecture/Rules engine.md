@@ -26,9 +26,9 @@ That split is the whole reason the engine can be shared: the same pure functions
 ## What lives here
 - Loop cadence: `next_start_at` advances by a fixed interval from the **previous scheduled start**, so the cadence never drifts and daylight saving cannot shift it.
 - Step activation: step *k* becomes workable when step *k-1* is completed **or** is past its deadline.
-- Completion gating: step *k* can only be marked finished when every earlier step is completed.
+- ~~Completion gating~~ **Gui's comments:** no completion gating. An overdue step does not block later steps.
 - Overdue transitions.
-- Early-reward maths: at least 15 percent of a step's **own** estimate before its own deadline. The threshold lives in `settings`.
+- Early-reward maths: at least 30 percent of a step's **own** estimate before its own deadline. The threshold lives in `settings`. **Gui's comments:** was 15 percent.
 - Every "what is due" query.
 
 ## The rules it enforces
@@ -38,21 +38,19 @@ That split is the whole reason the engine can be shared: the same pure functions
 
 **Activation.** Step *k* becomes workable when step *k-1* is completed OR past its deadline.
 
-**Completion gating.** Step *k* can only be marked finished when every earlier step is completed. An overdue step therefore stays visible as a red chip that can be completed late, **without reward**. This is how "steps move forward automatically" and "a later step can only be confirmed once the previous has finished" can both be true.
+**Completion gating.** **Gui's comments:** removed. Any workable step can be completed, even while an earlier one is overdue. An overdue step stays visible as a red chip and can be completed late, **without reward**.
 
-**Run closure.** A run closes only when all of its steps are completed. An overdue step never closes a run automatically.
+**Run closure.** **Gui's comments:** a run ends when every step is completed, or **on its own** when the last step's deadline passes (status `timed_out`). Steps still open at that point stay uncompleted.
 
-**Early reward.** A step completed at least 15 percent of its own estimate before its own deadline counts as early. Recorded as banked minutes.
+**Early reward.** A step completed at least 30 percent of its own estimate before its own deadline counts as early. Recorded as banked minutes. **Gui's comments:** was 15 percent.
 
-**Missed cycles.** If the previous run is still open when the next cycle fires, the cycle is recorded as **missed** with a notification, and the cadence continues unchanged. A fixed cadence with a visible miss beats silent drift.
-
-> The machine being off is no longer a cause of a missed cycle. That case disappeared when the schedule moved to the cloud. Only "the previous run is still open" remains.
+**Missed cycles.** **Gui's comments:** cannot happen. Two runs of the same workflow never overlap: the editor only accepts a repeat interval longer than the workflow's total time, and a run ends on its own at its last deadline.
 
 ## The injected clock
 One interface, four implementations:
 - real clock - production, in the worker
 - fake clock - vitest
-- scaled clock - demo mode, one minute equals one hour
+- scaled clock - demo mode, one minute equals one hour (**Gui's comments:** development environment only)
 - the same scale factor is published in `settings`, so the app renders countdowns on the same clock the worker is using
 
 Related: [[Status from timestamps]], [[Scheduler tick]], [[Data model]], [[Cloud worker]]

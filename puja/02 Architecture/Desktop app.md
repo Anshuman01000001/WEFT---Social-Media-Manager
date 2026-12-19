@@ -24,7 +24,7 @@ The **client**. React + TypeScript + Vite in the renderer, zustand for state, El
 
 ## What it does
 - Every screen below, driven entirely by the state pulled from the [[Cloud worker]]
-- Mark a step complete, and show the reward when it finished at least 15% early. See [[Rules engine]]
+- Mark a step complete, and show the reward when it finished at least 30% early (**Gui's comments:** was 15%). See [[Rules engine]]
 - Show live countdowns, rendered from the `due_at` the worker wrote. See [[Status from timestamps]]
 - Fire the OS notifications the worker marked as pending, and deep-link into a run
 
