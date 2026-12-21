@@ -30,6 +30,8 @@ Unique on `(workflow_id, position)`.
 
 Unique on `(workflow_id, scheduled_start_at)`. **This constraint is what makes automatic starting idempotent**: a repeated tick cannot create a second run.
 
+**Gui's comments:** `status` is `running`, `completed` (every step done = pass) or `timed_out` (ended on its own at the last deadline = fail). History and Usage (Jira KAN-43, KAN-44) reads these values. `step_runs.status` is `pending`, `active`, `overdue` or `completed`. `workflows` also gets an optional `category` (Jira KAN-31).
+
 ### step_runs
 `id, run_id, step_id, position, due_at, activated_at, completed_at, status, early_minutes`
 
